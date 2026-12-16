@@ -1,5 +1,20 @@
 # SDAV Workshop — Statistical Data Analysis and Visualization
 
+## Getting Started with GitHub Codespaces
+
+New to GitHub Codespaces? Follow our step-by-step guide to set up your environment and run the workshop notebooks.
+
+📘 **[Student Guide — Getting Started with GitHub Codespaces](docs/SDAV_Student_Guide_GitHub_Codespaces.md)**
+
+The guide covers:
+- Creating your GitHub Codespace.
+- Opening the student notebooks.
+- Selecting the Python kernel.
+- Running Python cells.
+- Saving and submitting your work.
+- Troubleshooting common issues.
+
+
 ## Objective
 
 Preparation of six Open-Ended Programs (OE1–OE6) from the
