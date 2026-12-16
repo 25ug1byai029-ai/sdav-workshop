@@ -1,9 +1,33 @@
+# Numerical computing and data analysis
 numpy
 pandas
 scipy
+
+# Data visualization
 matplotlib
 seaborn
-statsmodels
+plotly
+
+# Statistical analysis and machine learning
 scikit-learn
+statsmodels
+
+# Text processing - OE1
+nltk
+wordcloud
+
+# Stock market utilities - OE5
+yfinance
+
+# Dataset access and file formats
+ucimlrepo
+requests
+openpyxl
+
+# Jupyter environment
 jupyterlab
 notebook
+ipykernel
+
+# Model persistence
+joblib
