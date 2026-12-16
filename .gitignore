@@ -16,3 +16,5 @@ venv/
 *.log
 *.tmp
 
+# Large datasets kept locally
+datasets/raw/oe6_covid/covid_data.csv
