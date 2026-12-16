@@ -3,9 +3,9 @@
 Welcome to the **Statistical Data Analysis and Visualization (SDAV)
 Workshop**.
 
-This guide explains how to access the workshop repository, create your
-own GitHub Codespace, open the student notebooks, run the Python cells,
-and save your work.
+This guide explains how to create your own copy (fork) of the SDAV workshop
+repository, launch a GitHub Codespace from that fork, open the student
+notebooks, run the Python cells, and save and submit your work.
 
 You do **not** need to install Python, Jupyter Notebook, or the required
 Python packages on your personal computer. GitHub Codespaces provides a
@@ -41,13 +41,48 @@ GitHub username and password.
 
 ## 2. Open the SDAV workshop repository
 
-1.  Open your web browser.
-2.  Visit: https://github.com/chetanadhikary/sdav-workshop
-3.  Sign in to GitHub if prompted.
-4.  You should see the SDAV workshop repository.
+1. Open your web browser.
+2. Visit the [SDAV Workshop repository](https://github.com/chetanadhikary/sdav-workshop).
+3. Sign in to GitHub if prompted.
+4. You should see the SDAV workshop repository.
 
 The repository contains the student notebooks, datasets, Python source
 files, and supporting learning material.
+
+### Why must you fork the repository?
+
+Before creating a Codespace, each student must **fork** the original
+workshop repository.
+
+A fork is your own GitHub copy of the workshop repository. You will use
+your fork to work on the notebooks. This keeps your work separate from
+the original repository maintained by the instructor.
+
+Your fork will have an address similar to:
+
+`https://github.com/YOUR_GITHUB_USERNAME/sdav-workshop`
+
+Replace `YOUR_GITHUB_USERNAME` with your actual GitHub username.
+
+### Create your fork
+
+1. Make sure you are signed in to GitHub.
+2. On the original SDAV Workshop repository page, click **Fork** near
+   the top-right of the page.
+3. On the **Create a new fork** page, select your own GitHub account as
+   the **Owner**.
+4. Keep the repository name as `sdav-workshop`.
+5. You may keep the default branch (`main`).
+6. Click **Create fork**.
+7. Wait for GitHub to create your copy.
+
+After the fork is created, GitHub should take you to your copy. Check
+that the repository owner shown near the top is your GitHub username,
+not `chetanadhikary`.
+
+**Important:** Create your Codespace from your own fork, not from the
+instructor's original repository. Do not create a fork of another
+student's repository.
 
 ### Important folders
 
@@ -71,27 +106,32 @@ Use the notebooks in **`student_notebooks/`** for your practical work.
 
 ------------------------------------------------------------------------
 
-## 3. Create your GitHub Codespace
+## 3. Create your GitHub Codespace from your fork
 
 A Codespace is a cloud-based development environment. It opens in your
 browser and provides a code editor, terminal, Python environment, and
 Jupyter notebook support.
 
+First, make sure you are viewing **your fork**. The repository owner
+shown on the page should be your GitHub username.
+
 Follow these steps:
 
-1.  On the repository page, click the green **Code** button.
-2.  Select the **Codespaces** tab.
-3.  Click **Create codespace on main**.
-4.  Wait while GitHub creates and configures your environment.
+1. On your fork's repository page, click the green **Code** button.
+2. Select the **Codespaces** tab.
+3. Click **Create codespace on main**.
+4. Wait while GitHub creates and configures your environment.
 
 The first launch may take a few minutes. Please do not close the browser
 tab while the environment is being created.
 
-When the setup is complete, the Codespaces editor will open. It looks
-similar to Visual Studio Code.
+When setup is complete, the Codespaces editor will open. It looks
+similar to Visual Studio Code. The workspace should show the repository
+name `sdav-workshop`.
 
-> **Create your own Codespace.** Do not use another student's Codespace
-> or share your GitHub password.
+> **Important:** Check that you launched the Codespace from your own
+> fork. Do not create it from the instructor's original repository or
+> use another student's Codespace. Never share your GitHub password.
 
 ------------------------------------------------------------------------
 
@@ -334,21 +374,61 @@ submits it.
 
 ------------------------------------------------------------------------
 
-## 12. Optional: Save your work in your own GitHub repository
+## 12. Your fork, saving work, and submitting your notebook
 
-Use this section only if your instructor asks you to maintain your own
-GitHub copy or submit work through GitHub.
+Your Codespace is connected to **your fork** of the workshop repository.
+When you edit and save a notebook, the changes are saved in the Codespace
+workspace. They are not automatically uploaded to GitHub.
 
-A Codespace is connected to the workshop repository. Students should not
-push changes directly to the shared workshop repository.
+### Save changes to your fork (if instructed)
 
-A safe approach is to create your own copy using GitHub's **Fork**
-option, if permitted by your instructor, and work in your own
-repository. Ask your instructor before forking or pushing if the class
-has a specific submission process.
+If your instructor asks you to keep your completed work in your GitHub
+fork, you can publish your changes from the Codespaces terminal.
 
-Do not run `git push` to the workshop repository. You may not have
-permission, and the shared teaching repository should remain unchanged.
+1. Save the notebook in the editor.
+2. Open **Terminal → New Terminal**.
+3. Check which files have changed:
+
+   ```bash
+   git status
+   ```
+
+4. Add the notebook you want to save. Replace the example path with
+   the path to your own notebook:
+
+   ```bash
+   git add student_notebooks/your_notebook_name.ipynb
+   ```
+
+5. Commit your changes:
+
+   ```bash
+   git commit -m "Complete assigned SDAV case study"
+   ```
+
+6. Push the commit to **your fork**:
+
+   ```bash
+   git push origin main
+   ```
+
+The `origin` remote in a Codespace created from your fork should point
+to your fork. If you are unsure, ask your instructor before pushing.
+
+**Never push your work to the instructor's original repository.** Do
+not change Git remotes or attempt to push to another student's repository.
+
+### Submit your work
+
+Pushing to your fork is not the same as submitting your assignment.
+Follow the submission method and deadline announced by your instructor.
+For example, the instructor may ask you to download the completed
+`.ipynb` file and upload it to the class submission location.
+
+If you are asked to download the notebook, follow Section 11.
+
+Unless your instructor specifically requests a pull request, you do
+not need to create one.
 
 ------------------------------------------------------------------------
 
@@ -443,9 +523,11 @@ Python cannot locate a dataset or another file.
 Use this checklist whenever you begin the workshop for the first time.
 
 -   [ ] I have a GitHub account and can sign in.
--   [ ] I opened the SDAV repository:
+-   [ ] I opened the original SDAV repository:
     https://github.com/chetanadhikary/sdav-workshop
--   [ ] I clicked **Code → Codespaces → Create codespace on main**.
+-   [ ] I clicked **Fork** and created my own `sdav-workshop` repository.
+-   [ ] I checked that my GitHub username is the owner of my fork.
+-   [ ] I opened my fork and clicked **Code → Codespaces → Create codespace on main**.
 -   [ ] The Codespace finished starting.
 -   [ ] I opened the correct notebook under `student_notebooks/`.
 -   [ ] I selected the Python 3 kernel.
@@ -453,6 +535,8 @@ Use this checklist whenever you begin the workshop for the first time.
 -   [ ] I ran the first notebook cells and checked the outputs.
 -   [ ] I know how to save my notebook.
 -   [ ] I know how to stop and reopen my Codespace.
+-   [ ] I understand that saving in Codespaces does not automatically submit my work.
+-   [ ] I know the submission method specified by my instructor.
 
 ------------------------------------------------------------------------
 
